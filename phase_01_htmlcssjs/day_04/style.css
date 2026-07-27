@@ -1,0 +1,130 @@
+/* ---- Google Font ---- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 20px;
+}
+
+h1 {
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 30px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* ---- Card that holds form + table ---- */
+.form-container,
+#userTable {
+  background: #ffffff;
+}
+
+.form-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 22px 26px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  margin-bottom: 30px;
+}
+
+.form-container input {
+  padding: 11px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  width: 170px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-container input:focus {
+  outline: none;
+  border-color: #764ba2;
+  box-shadow: 0 0 0 4px rgba(118, 75, 162, 0.15);
+}
+
+#addBtn {
+  padding: 11px 22px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+#addBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(118, 75, 162, 0.45);
+}
+
+#addBtn:active {
+  transform: translateY(0);
+}
+
+/* ---- Table ---- */
+#userTable {
+  width: 560px;
+  max-width: 100%;
+  border-collapse: collapse;
+  border-radius: 14px;
+  overflow: hidden; /* keeps rounded corners on the table */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+#userTable th,
+#userTable td {
+  padding: 13px 16px;
+  text-align: center;
+  font-size: 14px;
+}
+
+#userTable thead th {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+#userTable tbody tr {
+  border-bottom: 1px solid #eef0f5;
+  transition: background-color 0.15s;
+}
+
+#userTable tbody tr:nth-child(even) {
+  background-color: #f7f8fc;
+}
+
+#userTable tbody tr:hover {
+  background-color: #eef0fb;
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 600px) {
+  .form-container input {
+    width: 100%;
+  }
+  #addBtn {
+    width: 100%;
+  }
+}

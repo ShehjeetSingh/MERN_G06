@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 20px;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 8px;
+      max-width: 260px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+    input {
+      width: 100%;
+      padding: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+      margin: 6px 0 14px;
+      min-height: 16px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 6px 16px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Student Registration Form</h1>
+
+  <div class="form-group">
+    <label for="name">Name</label>
+    <input type="text" id="name">
+  </div>
+  <div class="error" id="nameError"></div>
+
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input type="text" id="email">
+  </div>
+  <div class="error" id="emailError"></div>
+
+  <div class="form-group">
+    <label for="age">Age</label>
+    <input type="number" id="age">
+  </div>
+  <div class="error" id="ageError"></div>
+
+  <button id="submitBtn">Submit</button>
+
+  <script>
+    const nameInput  = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const ageInput   = document.getElementById("age");
+
+    const nameError  = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const ageError   = document.getElementById("ageError");
+
+    function validateName() {
+      if (nameInput.value.trim() === "") {
+        nameError.textContent = "Name is required";
+        return false;
+      }
+      nameError.textContent = "";
+      return true;
+    }
+
+    function validateEmail() {
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(emailInput.value.trim())) {
+        emailError.textContent = "Enter a valid email";
+        return false;
+      }
+      emailError.textContent = "";
+      return true;
+    }
+
+    function validateAge() {
+      const age = Number(ageInput.value);
+      if (ageInput.value === "" || age < 18) {
+        ageError.textContent = "Age must be 18 or above";
+        return false;
+      }
+      ageError.textContent = "";
+      return true;
+    }
+
+    
+    nameInput.addEventListener("input", validateName);
+    emailInput.addEventListener("input", validateEmail);
+    ageInput.addEventListener("input", validateAge);
+
+
+    document.getElementById("submitBtn").addEventListener("click", function () {
+      const ok = [validateName(), validateEmail(), validateAge()].every(Boolean);
+      if (ok) {
+        alert("Registration successful!");
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback Form</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f2f2f2;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+        }
+
+        .container{
+            width:500px;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .form-group{
+            margin-bottom:15px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:5px;
+            font-weight:bold;
+        }
+
+        input,
+        select,
+        textarea{
+            width:100%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            font-size:15px;
+        }
+
+        textarea{
+            resize:none;
+        }
+
+        .error{
+            color:red;
+            font-size:13px;
+            margin-top:5px;
+        }
+
+        button{
+            padding:10px 18px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:15px;
+            margin-top:10px;
+        }
+
+        .submit-btn{
+            background:green;
+            color:white;
+        }
+
+        .delete-btn{
+            background:red;
+            color:white;
+            margin-left:10px;
+        }
+
+        .display{
+            margin-top:25px;
+            padding:15px;
+            background:#eef5ff;
+            border-radius:5px;
+        }
+
+        .session{
+            margin-top:15px;
+            color:blue;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Feedback Form</h2>
+
+    <form id="feedbackForm">
+
+        <div class="form-group">
+            <label>Student Name</label>
+            <input type="text" id="name">
+            <div class="error" id="nameError"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email">
+            <div class="error" id="emailError"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Course</label>
+            <select id="course">
+                <option value="">Select Course</option>
+                <option>B.Tech CSE</option>
+                <option>BCA</option>
+                <option>MCA</option>
+                <option>M.Tech</option>
+            </select>
+            <div class="error" id="courseError"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Feedback</label>
+            <textarea id="feedback" rows="4"></textarea>
+            <div class="error" id="feedbackError"></div>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit Feedback</button>
+        <button type="button" class="delete-btn" onclick="deleteData()">
+            Delete Stored Data
+        </button>
+
+    </form>
+
+    <div class="session" id="sessionUser"></div>
+
+    <div class="display" id="displayArea">
+        No feedback stored.
+    </div>
+
+</div>
+
+<script>
+const form = document.getElementById("feedbackForm");
+
+const name = document.getElementById("name");
+const email = document.getElementById("email");
+const course = document.getElementById("course");
+const feedback = document.getElementById("feedback");
+
+name.addEventListener("input", () => {
+    document.getElementById("nameError").innerHTML = "";
+});
+
+email.addEventListener("input", () => {
+    document.getElementById("emailError").innerHTML = "";
+});
+
+course.addEventListener("change", () => {
+    document.getElementById("courseError").innerHTML = "";
+});
+
+feedback.addEventListener("input", () => {
+    document.getElementById("feedbackError").innerHTML = "";
+});
+
+form.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let valid = true;
+
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(name.value.trim() == ""){
+        document.getElementById("nameError").innerHTML = "Student Name is required";
+        valid = false;
+    }
+
+    if(email.value.trim() == ""){
+        document.getElementById("emailError").innerHTML = "Email is required";
+        valid = false;
+    }
+    else if(!emailPattern.test(email.value)){
+        document.getElementById("emailError").innerHTML = "Enter a valid email";
+        valid = false;
+    }
+
+    if(course.value == ""){
+        document.getElementById("courseError").innerHTML = "Please select a course";
+        valid = false;
+    }
+
+    if(feedback.value.trim() == ""){
+        document.getElementById("feedbackError").innerHTML = "Feedback cannot be empty";
+        valid = false;
+    }
+
+    if(valid){
+
+        const student = {
+            name: name.value,
+            email: email.value,
+            course: course.value,
+            feedback: feedback.value
+        };
+
+        localStorage.setItem("studentFeedback", JSON.stringify(student));
+
+        sessionStorage.setItem("sessionUser", name.value);
+
+        displayData();
+
+        form.reset();
+    }
+
+});
+
+function displayData(){
+
+    const data = localStorage.getItem("studentFeedback");
+
+    if(data){
+
+        const student = JSON.parse(data);
+
+        document.getElementById("displayArea").innerHTML = `
+            <h3>Stored Feedback</h3>
+            <p><strong>Name:</strong> ${student.name}</p>
+            <p><strong>Email:</strong> ${student.email}</p>
+            <p><strong>Course:</strong> ${student.course}</p>
+            <p><strong>Feedback:</strong> ${student.feedback}</p>
+        `;
+    }
+    else{
+        document.getElementById("displayArea").innerHTML = "No feedback stored.";
+    }
+
+    const sessionUser = sessionStorage.getItem("sessionUser");
+
+    if(sessionUser){
+        document.getElementById("sessionUser").innerHTML =
+        "Current Session User: " + sessionUser;
+    }
+    else{
+        document.getElementById("sessionUser").innerHTML = "";
+    }
+
+}
+
+function deleteData(){
+
+    localStorage.removeItem("studentFeedback");
+    sessionStorage.removeItem("sessionUser");
+
+    document.getElementById("displayArea").innerHTML =
+    "No feedback stored.";
+
+    document.getElementById("sessionUser").innerHTML = "";
+}
+
+displayData();
+</script>
+
+</body>
+</html>
+
+

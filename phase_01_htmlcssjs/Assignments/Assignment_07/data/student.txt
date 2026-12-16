@@ -1,0 +1,4 @@
+Name: Shehjeet Singh
+Age: 21
+Course: B.E. CSE-AI
+University: Chitkara University

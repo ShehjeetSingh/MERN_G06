@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 6 - Product API (fetch)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="box">
+    <h1>Product Store API</h1>
+    <p>CRUD using <code>fetch()</code> with <code>async</code>/<code>await</code> on https://fakestoreapi.com/products</p>
+    <label for="pid">Product ID (for PUT / PATCH / DELETE)</label>
+    <input id="pid" type="number" value="3" min="1">
+    <label for="ptitle">Title</label>
+    <input id="ptitle" type="text" value="Gaming Mouse">
+    <label for="pprice">Price</label>
+    <input id="pprice" type="number" value="899">
+    <label for="pcat">Category</label>
+    <input id="pcat" type="text" value="electronics">
+    <button id="getBtn">GET All</button>
+    <button id="postBtn">POST</button>
+    <button id="putBtn">PUT</button>
+    <button id="patchBtn">PATCH Price</button>
+    <button id="delBtn" class="grey">DELETE</button>
+    <div id="out">Click a button to send a request.</div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

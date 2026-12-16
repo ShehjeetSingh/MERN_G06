@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 4 - Food Order Tracker (Promises)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="box">
+    <h1>Food Order Tracker</h1>
+    <p>Each step is a Promise that resolves after a delay, chained with <code>.then()</code> and handled with <code>.catch()</code>.</p>
+    <label for="dish">Dish</label>
+    <select id="dish"><option>Paneer Butter Masala</option><option>Veg Biryani</option><option>Masala Dosa</option></select>
+    <label for="stock">Restaurant Status</label>
+    <select id="stock"><option value="yes">Open (order succeeds)</option><option value="no">Out of stock (order fails)</option></select>
+    <button id="orderBtn">Place Order</button>
+    <div id="out">Waiting for an order...</div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
